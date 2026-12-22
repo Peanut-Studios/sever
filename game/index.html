@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sever</title>
+<link rel="preload" href="assets/fonts/SixCaps.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="scene" aria-label="The void. Drag a line across the slabs to cut them."></canvas>
+  <div id="ui">
+    <div id="hud">
+      <div class="tl"><b id="wave"></b><span id="boss"></span></div>
+      <div class="tr"><button id="sound" class="mini" data-act="sound" aria-label="Sound on or off">Sound on</button><button class="mini" data-act="pause">Pause</button><b id="score">0</b></div>
+      <p id="say"></p>
+      <div class="bl"><b>CUTS</b><i id="cuts"></i><button id="end" class="mini" data-act="end">Stop cutting <kbd>Space</kbd></button></div>
+      <div class="br"><small id="risk"></small><span id="hpNum"></span></div>
+      <div id="bar"><i id="barHp"></i><i id="barRisk"></i></div>
+    </div>
+    <div id="modal"><div id="card"></div></div>
+  </div>
+</div>
+<noscript>Sever needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

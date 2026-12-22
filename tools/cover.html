@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face { font-family: "Six Caps"; src: url(../game/assets/fonts/SixCaps.woff2); }
+body { margin: 0; width: 630px; height: 500px; overflow: hidden; background: #050404; } canvas { position: absolute; width: 1120px; height: 630px; left: -245px; top: -65px; }
+</style><canvas id="c"></canvas><script type="module">
+import { Game } from '../game/js/logic.js'; import { Scene, INK } from '../game/js/scene.js';
+await document.fonts.load('400px "Six Caps"');
+const g = new Game(3), s = new Scene(document.getElementById('c')); s.c.width = 1120 * devicePixelRatio; s.c.height = 630 * devicePixelRatio; g.pieces = []; g.phase = 'fight';
+const slab = (n, size, x, y, turn, kind = 'slab') => { const o = g.add({ kind, n, size }, x, y); g.turn(o, turn); return o; };
+slab(6, 2300, 640, 372, .3); slab(5, 620, 360, 130, 0); slab(4, 560, 950, 610, .4); slab(3, 300, 930, 120, 1); slab(4, 380, 330, 610, .2);
+const paths = [[{ a: { x: -100, y: 640 }, b: { x: 1380, y: 120 }, dx: .9435, dy: -.3315, end: 'out' }]]; g.land(paths);
+for (const o of g.pieces) { const l = Math.hypot(o.vx, o.vy); if (l) g.shift(o, o.vx / l * 40, o.vy / l * 40); }
+s.maxDpr = 1; const ctx = s.g, k = s.c.width / 1280; g.hp = 100; s.core = () => {}; s.labels = () => {}; s.clear(); s.draw({ game: g });
+ctx.setTransform(k, 0, 0, k, 0, 0); const nx = .3315, ny = .9435, px = 640, py = 380;
+const half = (sgn, off) => { ctx.save(); ctx.beginPath(); const d = (u, v) => [px + ny * u + nx * v, py - nx * u + ny * v]; const a = d(-1500, sgn * off), b = d(1500, sgn * off), c = d(1500, sgn * 1500), e = d(-1500, sgn * 1500); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...e); ctx.clip(); };
+// both sides of the cut lie open: bands of red stepping away from the line
+for (const [q, bands] of [[1, [[250, '#1c0304'], [190, '#4d0708'], [130, '#8c0d0e'], [78, '#d01a13'], [30, '#ff4a2e']]], [-1, [[120, '#260405'], [86, '#5d090b'], [54, '#a80f10'], [22, '#ff4a2e']]]]) for (const [w, col] of bands) { half(q, 0); ctx.fillStyle = col; const P = (u, v) => [px + ny * u + nx * v, py - nx * u + ny * v]; ctx.beginPath(); ctx.moveTo(...P(-900, 0)); ctx.lineTo(...P(900, 0)); ctx.lineTo(...P(900, q * w)); ctx.lineTo(...P(-900, q * w)); ctx.fill(); ctx.restore(); }
+ctx.textAlign = 'center'; ctx.font = '455px "Six Caps"';
+for (const q of [-1, 1]) { half(q, 9); ctx.lineJoin = 'round'; const x = 640 - q * 14, y = 545 + q * 14; ctx.strokeStyle = '#050404'; ctx.lineWidth = 26; ctx.strokeText('SEVER', x, y); ctx.fillStyle = '#f4f4f6'; ctx.fillText('SEVER', x, y); ctx.restore(); }
+ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(px - ny * 900, py + nx * 900); ctx.lineTo(px + ny * 900, py - nx * 900); ctx.stroke();
+document.body.dataset.ready = '1';
+</script>
