@@ -1,0 +1,54 @@
+/* Black, bone, one red. Six Caps for anything loud, Archivo for sentences. */
+@font-face { font-family: "Six Caps"; src: url(../assets/fonts/SixCaps.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Archivo; src: url(../assets/fonts/Archivo.woff2) format("woff2"); font-weight: 400 800; font-display: block; }
+:root { --void: #050404; --slab: #121214; --bone: #dcdee3; --mute: #8f9299; --hot: #ff3a22; --deep: #8c0d0e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--void); color: var(--bone); overflow: hidden; font: 500 18px/1.4 Archivo, system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+#frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; }
+#scene { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+#ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; pointer-events: none; }
+button { font: 700 18px/1 Archivo, system-ui, sans-serif; color: inherit; cursor: pointer; pointer-events: auto; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+kbd { font: 600 14px/1 Archivo, sans-serif; color: var(--mute); margin-left: 6px; }
+
+/* ---- during a wave */
+#hud { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; text-shadow: 0 0 6px var(--void), 0 0 3px var(--void), 0 0 2px var(--void); }
+#hud.on { opacity: 1; } #hud:not(.on) button { pointer-events: none; }
+#hud b { font: 400 86px/.86 "Six Caps", Impact, sans-serif; letter-spacing: .01em; }
+.tl, .tr, .bl, .br { position: absolute; }
+.tl { left: 36px; top: 26px; display: flex; gap: 22px; align-items: flex-end; } #boss { font: 400 86px/.86 "Six Caps", Impact, sans-serif; color: var(--hot); }
+.tr { right: 36px; top: 26px; display: flex; gap: 10px; align-items: flex-start; } #score { color: var(--hot); margin-left: 14px; min-width: 40px; text-align: right; }
+.bl { left: 36px; bottom: 30px; display: flex; align-items: flex-end; gap: 18px; } #cuts { display: flex; height: 70px; }
+#cuts s { width: 28px; height: 70px; background: var(--hot); clip-path: polygon(62% 0, 100% 0, 38% 100%, 0 100%); margin-right: -4px; } #cuts s.out { background: #2b2c30; } #cuts s.pop { animation: spend .3s; }
+@keyframes spend { 0% { background: #fff; transform: scaleY(1.5); } }
+#end { margin: 0 0 2px 10px; }
+.mini { background: var(--void); border: 1.5px solid #4a4c53; color: var(--bone); font-size: 15px; min-height: 34px; padding: 0 12px; text-shadow: none; } .mini:hover { border-color: #fff; color: #fff; }
+.br { right: 36px; bottom: 26px; display: flex; align-items: flex-end; gap: 18px; } #hpNum { font: 400 86px/.86 "Six Caps", Impact, sans-serif; }
+/* your health is the bottom edge of the world */
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #232428; overflow: hidden; } #bar i { position: absolute; top: 0; bottom: 0; } #barHp { left: 0; background: var(--bone); } #barRisk { background: var(--hot); }
+#risk { font-size: 17px; font-weight: 600; color: var(--bone); margin-bottom: 2px; background: var(--void); padding: 2px 8px; } #risk:empty { display: none; } #risk em { font-style: normal; color: var(--hot); font-weight: 800; }
+#say { position: absolute; left: 50%; transform: translateX(-50%); bottom: 128px; margin: 0; padding: 8px 18px; background: var(--void); white-space: nowrap; text-align: center; font-size: 25px; font-weight: 600; color: #fff; opacity: 0; transition: opacity .3s; } #say.on { opacity: 1; }
+
+/* ---- screens */
+#modal { position: absolute; inset: 0; display: none; } #modal.on { display: block; } #card { position: absolute; inset: 0; pointer-events: auto; }
+h1 { font: 400 470px/.8 "Six Caps", Impact, sans-serif; margin: 0; letter-spacing: .015em; color: var(--bone); }
+h2 { font: 400 150px/.86 "Six Caps", Impact, sans-serif; margin: 0; color: var(--bone); }
+.title { position: absolute; left: 84px; top: 66px; width: 760px; height: 430px; }
+.title h1 { position: absolute; left: 0; top: 0; padding: 14px 30px 0 0; }
+.title .t { clip-path: polygon(-10% -10%, 130% -10%, 130% 36%, -10% 62%); transform: translate(12px, -7px); } .title .m { color: var(--hot); clip-path: polygon(-10% 57%, 130% 31%, 130% 47%, -10% 73%); } .title .b { clip-path: polygon(-10% 68%, 130% 42%, 130% 130%, -10% 130%); transform: translate(-12px, 9px); }
+.title.in .t { animation: up .5s cubic-bezier(.1, .9, .2, 1) .35s backwards; } .title.in .b { animation: dn .5s cubic-bezier(.1, .9, .2, 1) .35s backwards; } .title.in .m { animation: fade .1s .35s backwards; }
+@keyframes up { from { transform: none; } } @keyframes dn { from { transform: none; } } @keyframes fade { from { opacity: 0; } }
+.pitch { position: absolute; left: 90px; top: 528px; width: 640px; font-size: 24px; font-weight: 600; line-height: 1.3; margin: 0; color: #fff; }
+.go { background: var(--hot); color: #120201; border: 0; font: 400 72px/1 "Six Caps", Impact, sans-serif; padding: 12px 58px 8px 44px; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); } .go:hover { background: #fff; } .go:focus-visible { outline: none; background: #fff; }
+.go.alt { background: #2b2c30; color: var(--bone); } .go.alt:hover { background: #fff; color: #000; }
+.play { position: absolute; left: 90px; top: 606px; display: flex; gap: 14px; align-items: center; } .bestline { color: var(--mute); font-size: 18px; margin-left: 12px; }
+.pickhead { position: absolute; left: 90px; top: 54px; right: 90px; display: flex; justify-content: space-between; align-items: flex-end; } .pickhead p { margin: 0 0 8px; font-size: 20px; text-align: right; color: var(--bone); max-width: 560px; }
+.ups { position: absolute; left: 84px; right: 84px; top: 214px; display: flex; gap: 22px; }
+.up { position: relative; flex: 1; height: 440px; background: none; border: 0; padding: 0; text-align: left; color: var(--bone); } .up > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.up .face { fill: var(--slab); stroke: #a3a7ae; stroke-width: 3; } .up .raw { fill: var(--hot); opacity: 0; } .up:hover .face, .up:focus-visible .face { stroke: #fff; fill: #1b1b1e; } .up:hover .raw, .up:focus-visible .raw { opacity: 1; } .up:focus-visible { outline: none; }
+.up strong { position: absolute; left: 34px; top: 222px; font: 400 82px/.9 "Six Caps", Impact, sans-serif; } .up span { position: absolute; left: 34px; right: 40px; top: 306px; font-size: 20px; line-height: 1.32; font-weight: 500; } .up em { position: absolute; right: 36px; top: 34px; font: 700 16px/1 Archivo, sans-serif; color: var(--mute); }
+.pic { fill: none; stroke: #a3a7ae; stroke-width: 3; } .pic .s { fill: #0a0a0b; } .pic .r { fill: var(--hot); stroke: none; } .pic .d { fill: var(--deep); stroke: none; } .pic .l { stroke: #fff; stroke-width: 4; } .pic .f { stroke: #fff; stroke-dasharray: 9 6; } .pic .w { fill: #fff; stroke: none; } .pic text { font: 400 44px "Six Caps"; fill: #fff; stroke: none; text-anchor: middle; }
+.end { position: absolute; left: 90px; top: 74px; right: 90px; } .end h2 { font-size: 250px; line-height: .84; } .end .big { display: flex; gap: 64px; margin: 34px 0 40px; } .end .big div { font-size: 18px; color: var(--mute); } .end .big b { display: block; font: 400 120px/.86 "Six Caps", Impact, sans-serif; color: var(--bone); } .end .big .new b { color: var(--hot); } .end .play { position: static; }
+.built { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--mute); font-size: 18px; margin: 0 0 30px; max-width: 900px; }
+.help { list-style: none; margin: 26px 0 34px; padding: 0; font-size: 23px; line-height: 1.6; max-width: 780px; } .help b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
