@@ -15,15 +15,16 @@ kbd { font: 600 14px/1 Archivo, sans-serif; color: var(--mute); margin-left: 6px
 #hud { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; text-shadow: 0 0 6px var(--void), 0 0 3px var(--void), 0 0 2px var(--void); }
 #hud.on { opacity: 1; } #hud:not(.on) button { pointer-events: none; }
 #hud b { font: 400 86px/.86 "Six Caps", Impact, sans-serif; letter-spacing: .01em; }
-.tl, .tr, .bl, .br { position: absolute; }
+.tl, .tc, .bl, .br { position: absolute; }
 .tl { left: 36px; top: 26px; display: flex; gap: 22px; align-items: flex-end; } #boss { font: 400 86px/.86 "Six Caps", Impact, sans-serif; color: var(--hot); }
-.tr { right: 36px; top: 26px; display: flex; gap: 10px; align-items: flex-start; } #score { color: var(--hot); margin-left: 14px; min-width: 40px; text-align: right; }
+/* the top right 320x64 and bottom right 64x64 stay empty: itch.io draws its Follow, Collection and fullscreen buttons there */
+.tc { left: 50%; top: 26px; transform: translateX(-50%); display: grid; grid-template-columns: 110px auto 110px; gap: 20px; align-items: start; } .tc .mini { justify-self: start; } #sound { justify-self: end; } #score { min-width: 40px; text-align: center; }
 .bl { left: 36px; bottom: 30px; display: flex; align-items: flex-end; gap: 18px; } #cuts { display: flex; height: 70px; }
 #cuts s { width: 28px; height: 70px; background: var(--hot); clip-path: polygon(62% 0, 100% 0, 38% 100%, 0 100%); margin-right: -4px; } #cuts s.out { background: #2b2c30; } #cuts s.pop { animation: spend .3s; }
 @keyframes spend { 0% { background: #fff; transform: scaleY(1.5); } }
 #end { margin: 0 0 2px 10px; }
 .mini { background: var(--void); border: 1.5px solid #4a4c53; color: var(--bone); font-size: 15px; min-height: 34px; padding: 0 12px; text-shadow: none; } .mini:hover { border-color: #fff; color: #fff; }
-.br { right: 36px; bottom: 26px; display: flex; align-items: flex-end; gap: 18px; } #hpNum { font: 400 86px/.86 "Six Caps", Impact, sans-serif; }
+.br { right: 84px; bottom: 26px; display: flex; align-items: flex-end; gap: 18px; } #hpNum { font: 400 86px/.86 "Six Caps", Impact, sans-serif; }
 /* your health is the bottom edge of the world */
 #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #232428; overflow: hidden; } #bar i { position: absolute; top: 0; bottom: 0; } #barHp { left: 0; background: var(--bone); } #barRisk { background: var(--hot); }
 #risk { font-size: 17px; font-weight: 600; color: var(--bone); margin-bottom: 2px; background: var(--void); padding: 2px 8px; } #risk:empty { display: none; } #risk em { font-style: normal; color: var(--hot); font-weight: 800; }
